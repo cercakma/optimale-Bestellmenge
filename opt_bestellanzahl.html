@@ -1,0 +1,86 @@
+
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>Optimale Bestellanzahl</title>
+		
+		<script>
+			"use strict";
+			function fOptimaleMenge() {
+				
+				var vBestellkostenProBestellung;
+				var vLagerkostenProDrucker;
+				var vJaehrlicheBestellmenge;
+				// Ergänze die fehlenden Variabalen
+				var vBestellmenge;
+				var vLagerkosten;
+				var vBestellkosten;
+                var vGesamtkosten;
+				var vBestellanzahl = 1;
+				var vAusgabe;
+
+				vBestellkostenProBestellung = document.getElementById("idBestellkostenProBestellung").value;
+				vLagerkostenProDrucker = document.getElementById("idLagerkostenProDrucker").value;
+				vJaehrlicheBestellmenge = document.getElementById("idJaehrlicheBestellmenge").value;
+				
+				var vAusgabeHtml="";
+				
+				vAusgabeHtml = "";
+				vAusgabeHtml = "Die optimale Bestellanzahl liegt bei " + vOptBestellanzahlProJahr + " Bestellungen im Jahr.<br><br>";
+				vAusgabeHtml = vAusgabeHtml + "<table border=1>";
+				vAusgabeHtml = vAusgabeHtml + "<tr><th>Bestellanzahl im Jahr</th><th>Bestellmenge in Stk.</th><th>Bestellkosten in €</th><th>Lagerkosten in €</th><th>Gesamtkosten in €</th></tr>";
+				
+				// Ergänze hier das Programm....	
+			
+				while (vBestellanzahl = 12)
+
+				
+				Bestellmenge = vJaehrlicheBestellmenge / vBestellanzahl;
+				Bestellkosten = vBestellkostenProBestellung * vBestellanzahl;
+				Lagerkosten = LagerkostenProDrucker * Bestellmenge;
+				Gesamtkosten = Bestellkosten + Lagerkosten;
+	   if (vGesamtkosten <= vGesamtkosten) {
+		   vGesamtkosten = vGesamtkosten;
+		   vJaehrlicheBestellmenge = vBestellmenge;
+	   }
+
+
+
+	   }
+
+				Bestellmenge = vJaehrlicheBestellmenge / vBestellanzahl;
+				Bestellkosten = vBestellkostenProBestellung * vBestellanzahl;
+				Lagerkosten = LagerkostenProDrucker * Bestellmenge;
+				Gesamtkosten = Bestellkosten + Lagerkosten;
+
+				vAusgabeHtml = vAusgabeHtml + "</table>";
+				vAusgabeHtml = "";
+				vAusgabeHtml += "<table border=1 cellpadding=5";
+				vAusgabeHtml += "<tr>";
+				vAusgabeHtml += "<th>Bestellanzahl im Jahr</th>";	
+				vAusgabeHtml += "<th> + Bestellanzahl </th>";
+				vAusgabeHtml += "<th> + Bestellkosten </th>";
+				vAusgabeHtml += "<th> + Lagerkosten </th>";
+				vAusgabeHtml += "<th> + Gesamtkosten </th>";
+				vAusgabeHtml += "</tr>";
+
+				Bestellanzahl += 1;
+				
+				document.getElementById("idAusgabeHtml").innerHTML = vAusgabeHtml;
+				
+			
+		
+		</script>
+	</head>
+
+	<body>
+		<h1>Optimale Bestellanzahl</h1>
+		
+		Bestellkosten pro Bestellung: <input id="idBestellkostenProBestellung" type="text" value="40"> €<br>
+		Durchschnittliche Lagerkosten pro Drucker: <input id="idLagerkostenProDrucker" type="text" value="0.30"> €<br>
+		Jährliche Bestellmenge: <input id="idJaehrlicheBestellmenge" type="text" value="1200"> Drucker<br><br>
+		
+		<button onclick="analyse();">Analyse der Gesamtkosten</button><br><br>
+		
+		<div id="idAusgabeHtml"></div>
+		
+	
+</body></html>
